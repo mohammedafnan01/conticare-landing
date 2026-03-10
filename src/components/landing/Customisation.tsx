@@ -165,29 +165,33 @@ const Customisation = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 sm:mt-16 rounded-[24px] bg-[linear-gradient(140deg,hsl(var(--primary)/0.2)_0%,hsl(var(--primary)/0.1)_40%,hsl(var(--secondary))_100%)] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+          className="mt-12 sm:mt-16 relative"
         >
-          <div className="max-w-[1100px] mx-auto">
-            <div className="text-center mb-8 sm:mb-10">
-              <span className="text-primary font-semibold text-xs uppercase tracking-[0.24em] mb-3 block">
-                Product Demonstration
+          {/* Decorative Gradient Glow */}
+          <div className="absolute -inset-8 bg-gradient-to-r from-primary/20 via-primary/10 to-transparent rounded-3xl blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          
+          <div className="max-w-[1100px] mx-auto relative z-10">
+            <div className="text-center mb-10 sm:mb-14">
+              <span className="text-primary font-semibold text-xs uppercase tracking-[0.24em] mb-4 block">
+                How It Works
               </span>
-              <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
+              <h3 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-5 leading-tight">
                 See How Conticare Security Seals Protect Every Shipment
               </h3>
-              <p className="text-muted-foreground text-sm sm:text-base max-w-3xl mx-auto leading-relaxed">
-                Watch how our tamper-evident seals secure containers across ports, rail cargo, road freight, and
-                storage yards.
+              <p className="text-muted-foreground text-base max-w-3xl mx-auto leading-relaxed">
+                Watch how our tamper-evident seals secure containers across ports, rail cargo, road freight, and storage yards with precision and reliability.
               </p>
             </div>
 
-            <div className="relative rounded-[20px] bg-[hsl(var(--primary)/0.1)] p-4 sm:p-6 lg:p-[30px] shadow-[0_24px_56px_-34px_hsl(var(--foreground)/0.38)]">
-              <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_48%,hsl(var(--primary)/0.22),transparent_65%)] blur-2xl" />
+            {/* Enhanced Video Container */}
+            <div className="relative rounded-[24px] bg-gradient-to-b from-primary/[0.08] via-primary/[0.04] to-background p-6 sm:p-8 lg:p-10 shadow-[0_30px_80px_-20px_hsl(var(--foreground)/0.12)] border border-primary/10 backdrop-blur-md">
+              <div className="pointer-events-none absolute -inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.25),transparent_70%)] blur-3xl opacity-40" />
+              
               <div
-                className="mx-auto relative w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-white/20 shadow-[0_26px_70px_-30px_rgba(0,0,0,0.55)]"
+                className="mx-auto relative w-full max-w-5xl aspect-video rounded-[18px] overflow-hidden border border-primary/20 shadow-[0_26px_70px_-30px_rgba(0,0,0,0.55)]"
                 ref={videoFrameRef}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/20 pointer-events-none z-[1]" />
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/15 pointer-events-none z-[1]" />
                 <video
                   ref={videoRef}
                   className="block w-full h-full object-contain bg-[#071d2c]"
@@ -200,24 +204,73 @@ const Customisation = () => {
                 <button
                   type="button"
                   onClick={() => setIsMuted((prev) => !prev)}
-                  className="absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm border border-white/20 transition-colors duration-200 hover:bg-black/70"
+                  className="absolute bottom-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md border border-white/30 transition-all duration-300 hover:bg-black/80 hover:scale-110 hover:shadow-lg"
                   aria-label={isMuted ? "Unmute video" : "Mute video"}
                 >
-                  {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
-            <div className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3.5">
+            {/* Highlight Points */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6"
+            >
+              {[
+                { 
+                  title: "Tamper Evidence", 
+                  desc: "Visible indicators of any attempted seal breach or unauthorized access to cargo"
+                },
+                { 
+                  title: "Global Security Compliance", 
+                  desc: "ISO 17712 certified, meeting international standards for container security"
+                },
+                { 
+                  title: "Reliable Cargo Protection", 
+                  desc: "Proven track record protecting millions of shipments across 30+ countries"
+                },
+              ].map((point, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: 0.25 + idx * 0.1 }}
+                  className="group relative bg-white/[0.02] border border-primary/10 rounded-[16px] p-6 hover:border-primary/30 hover:bg-white/[0.04] transition-all duration-300 backdrop-blur-sm"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 rounded-[16px] transition-opacity duration-300" />
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-primary group-hover:bg-primary/80 transition-colors" />
+                      <h4 className="font-semibold text-foreground text-base">{point.title}</h4>
+                    </div>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{point.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Feature Badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-10 sm:mt-12 flex flex-wrap justify-center gap-3"
+            >
               {showcaseBadges.map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center rounded-full bg-[hsl(var(--primary)/0.12)] px-4 py-2 text-xs sm:text-sm font-medium text-foreground border border-[hsl(var(--primary)/0.2)] transition-all duration-300 hover:bg-[hsl(var(--primary)/0.18)] hover:-translate-y-0.5"
+                  className="inline-flex items-center rounded-full bg-gradient-to-r from-primary/10 to-primary/5 px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground border border-primary/20 transition-all duration-300 hover:border-primary/40 hover:bg-gradient-to-r hover:from-primary/15 hover:to-primary/10 hover:-translate-y-1 hover:shadow-[0_8px_16px_-4px_rgba(0,0,0,0.1)]"
                 >
                   {badge}
                 </span>
               ))}
-            </div>
+            </motion.div>
           </div>
         </motion.div>
 

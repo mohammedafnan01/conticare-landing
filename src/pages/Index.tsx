@@ -12,6 +12,7 @@ const loadProductModels = () => import("@/components/landing/ProductModels");
 const loadLandingStats = () => import("@/components/landing/LandingStats");
 const loadTrustAuthority = () => import("@/components/landing/TrustAuthority");
 const loadFeatures = () => import("@/components/landing/Features");
+const loadWhyConticare = () => import("@/components/landing/WhyConticare");
 const loadApplications = () => import("@/components/landing/Applications");
 const loadGallery = () => import("@/components/landing/Gallery");
 const loadCustomisation = () => import("@/components/landing/Customisation");
@@ -25,6 +26,7 @@ const ProductModels = lazy(loadProductModels);
 const LandingStats = lazy(loadLandingStats);
 const TrustAuthority = lazy(loadTrustAuthority);
 const Features = lazy(loadFeatures);
+const WhyConticare = lazy(loadWhyConticare);
 const Applications = lazy(loadApplications);
 const Gallery = lazy(loadGallery);
 const Customisation = lazy(loadCustomisation);
@@ -43,6 +45,7 @@ const Index = () => {
       void loadLandingStats();
       void loadTrustAuthority();
       void loadFeatures();
+      void loadWhyConticare();
       void loadApplications();
       void loadGallery();
       void loadCustomisation();
@@ -100,6 +103,9 @@ const Index = () => {
           </motion.div>
           <motion.div variants={sectionReveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-120px" }}>
             <Features />
+          </motion.div>
+          <motion.div variants={sectionReveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-120px" }}>
+            <WhyConticare />
           </motion.div>
           <motion.div variants={sectionReveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-120px" }}>
             <Applications />

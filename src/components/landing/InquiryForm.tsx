@@ -381,13 +381,13 @@ const InquiryForm = () => {
  }
 
   const inputClass = (name: string) =>
-    `w-full rounded-xl border bg-[#FAFBFC] px-4 py-3.5 text-foreground placeholder:text-muted-foreground/50 focus:outline-none transition-all duration-200 text-sm font-medium ${
+    `w-full rounded-[12px] border bg-white/[0.08] px-5 py-3.5 text-foreground placeholder:text-muted-foreground/40 focus:outline-none transition-all duration-300 text-sm font-medium backdrop-blur-md ${
       focused === name
-        ? "border-primary shadow-[0_0_0_4px_hsl(195,80%,18%,0.12)] bg-white"
-        : "border-[#D9DEE3] hover:border-muted-foreground/60"
+        ? "border-primary/60 shadow-[0_0_0_3px_hsl(195,80%,18%,0.15)] bg-white/[0.12]"
+        : "border-white/15 hover:border-white/25 hover:bg-white/[0.1]"
     }`;
 
-  const labelClass = "text-xs font-semibold tracking-[0.04em] text-muted-foreground/80 mb-2 block";
+  const labelClass = "text-xs font-semibold tracking-[0.06em] text-muted-foreground/70 mb-2.5 block uppercase";
 
   return (
     <motion.section
@@ -424,18 +424,25 @@ const InquiryForm = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(248,250,252,0.98))] rounded-[16px] sm:rounded-[22px] shadow-[0_20px_60px_-28px_hsl(var(--foreground)/0.25)] border border-border/50 overflow-hidden"
+            className="relative rounded-[24px] sm:rounded-[32px] overflow-hidden"
           >
-            <div className="bg-primary px-5 sm:px-8 md:px-12 py-6 sm:py-7 border-b border-primary/20">
-              <h3 className="font-heading text-xl font-semibold text-primary-foreground tracking-wide">
-                Tell Us About Your Requirement
-              </h3>
-              <p className="text-primary-foreground/70 text-sm mt-1">
-                All fields marked with * are required. We'll respond with a detailed quote.
-              </p>
-            </div>
+            {/* Glassmorphism Background */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.08] via-primary/[0.04] to-transparent backdrop-blur-xl border border-white/10 rounded-[24px] sm:rounded-[32px] shadow-[0_30px_80px_-20px_hsl(var(--foreground)/0.12)]" />
+            
+            {/* Decorative Gradient */}
+            <div className="absolute -inset-12 bg-gradient-to-r from-primary/20 via-transparent to-transparent blur-3xl opacity-30 pointer-events-none" />
+            
+            <div className="relative z-10">
+              <div className="bg-gradient-to-r from-primary/10 via-primary/[0.06] to-transparent px-5 sm:px-8 md:px-12 py-8 sm:py-10 border-b border-white/10">
+                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  Request Pricing & Samples
+                </h3>
+                <p className="text-muted-foreground text-sm sm:text-base mt-2 leading-relaxed">
+                  Share your requirements and our specialists will help you select the right bolt seal model with competitive pricing for your volume.
+                </p>
+              </div>
 
-            <form onSubmit={handleSubmit} className="px-5 sm:px-8 md:px-10 py-8 sm:py-10 space-y-6 sm:space-y-7">
+              <form onSubmit={handleSubmit} className="px-5 sm:px-8 md:px-10 py-8 sm:py-10 space-y-6 sm:space-y-7">
               <div className="space-y-1">
                 <label htmlFor="inquiry-name" className={labelClass}>Full Name *</label>
                 <input id="inquiry-name" type="text" name="name" placeholder="Your full name" required value={form.name} onChange={handleChange} onFocus={() => setFocused("name")} onBlur={() => setFocused(null)} aria-invalid={submitAttempted && !!errors.name} aria-describedby={submitAttempted && errors.name ? "inquiry-name-error" : undefined} className={`${inputClass("name")} ${submitAttempted && errors.name ? "border-red-300 shadow-[0_0_0_2px_rgba(239,68,68,0.12)]" : ""}`} />
@@ -469,64 +476,66 @@ const InquiryForm = () => {
                 />
               </div>
 
-              <div className="pt-4 space-y-4">
-                <motion.button
-                  type="submit"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-14 bg-[linear-gradient(135deg,hsl(195,80%,20%),hsl(195,80%,14%))] text-primary-foreground font-semibold text-sm px-8 sm:px-12 rounded-[12px] sm:rounded-[14px] shadow-[0_10px_22px_-8px_hsl(195,80%,18%,0.45)] hover:shadow-[0_16px_30px_-10px_hsl(195,80%,18%,0.6)] transition-all duration-200 tracking-wide relative overflow-hidden"
-                >
-                  <span className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(255,255,255,0.18),rgba(255,255,255,0))]" />
-                  <Send className="w-4 h-4" />
-                  {submitting ? "Submitting..." : "Submit Inquiry"}
-                </motion.button>
-                {submitError && (
-                  <p role="alert" className="text-sm text-red-500">
-                    {submitError}
-                  </p>
-                )}
-
-                <div className="flex items-start sm:items-center gap-2 text-xs text-muted-foreground/80">
-                  <Shield className="w-4 h-4 text-primary/60" />
-                  <span>Your details stay private. Our team replies within 1 business day.</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-1">
-                  <span className="text-muted-foreground text-xs">Or reach us directly:</span>
+              <div className="pt-6 space-y-4">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                  <motion.button
+                    type="submit"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    disabled={submitting}
+                    className="flex-1 inline-flex items-center justify-center gap-2.5 h-12 sm:h-13 bg-gradient-to-r from-primary to-primary/90 text-primary-foreground font-semibold text-sm px-8 sm:px-10 rounded-[14px] shadow-[0_14px_28px_-8px_hsl(195,80%,18%,0.35)] hover:shadow-[0_20px_40px_-10px_hsl(195,80%,18%,0.45)] transition-all duration-300 tracking-wide relative overflow-hidden hover:brightness-110"
+                  >
+                    <span className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,rgba(255,255,255,0.2),rgba(255,255,255,0))]" />
+                    <Send className="w-4 h-4" />
+                    <span className="relative">{submitting ? "Submitting..." : "Request Pricing"}</span>
+                  </motion.button>
+                  
                   <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent("whatsapp_click", { source: "inquiry_form" })}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#25D366] hover:text-[#1da851] hover:scale-105 transition-all duration-300"
+                    onClick={() => trackEvent("whatsapp_click", { source: "inquiry_form_secondary" })}
+                    className="flex items-center justify-center gap-2.5 h-12 sm:h-13 px-8 sm:px-10 rounded-[14px] border-2 border-[#25D366] text-[#25D366] font-semibold text-sm transition-all duration-300 hover:bg-[#25D366]/10 hover:shadow-[0_8px_16px_-4px_rgba(37,211,102,0.15)] hover:-translate-y-0.5"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    WhatsApp Us
+                    <span>WhatsApp Us</span>
                   </a>
                 </div>
-              </div>
-            </form>
+                  {submitError && (
+                    <p role="alert" className="text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
+                      {submitError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 text-xs text-muted-foreground/70 pt-2">
+                  <Shield className="w-4 h-4 text-primary/60 flex-shrink-0" />
+                  <span>Your details stay private. Our team replies within 1 business day.</span>
+                </div>
+              </form>
+            </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 mt-10"
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12"
           >
             {trustPoints.map((point, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                className="flex items-center gap-2.5 text-muted-foreground"
+                transition={{ duration: 0.5, delay: 0.35 + i * 0.1 }}
+                className="group flex items-start gap-3 p-4 rounded-[14px] bg-white/[0.04] border border-white/10 hover:border-primary/30 hover:bg-white/[0.06] transition-all duration-300 backdrop-blur-sm"
               >
-                <point.icon className="w-4 h-4 text-primary/70" />
-                <span className="text-sm">{point.text}</span>
+                <div className="mt-0.5 flex-shrink-0">
+                  <point.icon className="w-5 h-5 text-primary group-hover:text-primary/80 transition-colors" />
+                </div>
+                <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">{point.text}</span>
               </motion.div>
             ))}
           </motion.div>
